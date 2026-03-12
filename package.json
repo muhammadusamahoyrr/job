@@ -2,7 +2,8 @@
   "name": "jobify-monorepo",
   "version": "1.0.0",
   "scripts": {
-    "start": "node Server/server.js",
+    "start": "npm run kill-port && node Server/server.js",
+    "kill-port": "powershell -ExecutionPolicy Bypass -File kill-port-5000.ps1",
     "install-client": "cd Client/Jobify && npm install",
     "build-client": "cd Client/Jobify && npm run build",
     "postinstall": "npm run install-client && npm run build-client"
